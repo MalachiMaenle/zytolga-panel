@@ -1,0 +1,67 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --coral: #ff7f50;
+  --coral-lt: #fff1ec;
+  --coral-dk: #b33c1a;
+  --coral-mid: #ff9a78;
+  --amethyst: #9966cc;
+  --amethyst-lt: #f3eeff;
+  --amethyst-dk: #5c3a8a;
+  --amethyst-mid: #b388e0;
+
+  --bg: #ffffff;
+  --bg-secondary: #f9f9f9;
+  --bg-tertiary: #f2f2f2;
+  --border: #e8e8e8;
+  --border-secondary: #efefef;
+  --text: #111111;
+  --text-secondary: #555555;
+  --text-tertiary: #999999;
+
+  --success-bg: rgba(59,109,17,.1);
+  --success-text: #27500a;
+  --warning-bg: rgba(133,79,11,.1);
+  --warning-text: #633806;
+  --danger-bg: rgba(163,45,45,.1);
+  --danger-text: #791f1f;
+  --info-bg: rgba(24,95,165,.1);
+  --info-text: #0c447c;
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --font: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Fira Code", monospace;
+
+  --sidebar-w: 176px;
+  --topbar-h: 48px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); }
+input, select, textarea { font-family: var(--font); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
