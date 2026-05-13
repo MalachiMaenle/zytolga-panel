@@ -1,5 +1,5 @@
 import { Application, Router } from "oak";
-import { oakCors } from "https://deno.land/x/cors@v1.2.2/mod.ts";
+import { oakCors } from "oak_cors";
 import { load } from "std/dotenv/mod.ts";
 import { db } from "./db.ts";
 import { authMiddleware } from "./middleware/auth.ts";
@@ -80,7 +80,6 @@ app.use(healthRouter.routes());
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 console.log(`🚀 Zytolga Panel backend running on port ${port}`);
-await db.connect();
-console.log("✅ Database connected");
+// npm:postgres connects lazily on first query — no explicit connect() needed
 
 await app.listen({ port, hostname: Deno.env.get("HOST") ?? "127.0.0.1" });

@@ -1,13 +1,15 @@
 {
   "tasks": {
-    "dev": "deno run --allow-net --allow-env --allow-read --allow-write --watch main.ts",
-    "start": "deno run --allow-net --allow-env --allow-read --allow-write main.ts"
+    "dev": "deno run --allow-net --allow-env --allow-read --allow-write --watch --env-file=.env.local main.ts",
+    "start": "deno run --allow-net --allow-env --allow-read --allow-write --env-file=.env main.ts",
+    "seed": "deno run --allow-net --allow-env --allow-read --env-file=.env.local seed.ts"
   },
   "imports": {
     "oak": "jsr:@oak/oak@^17",
-    "postgres": "jsr:@bartlomieju/postgres@^0.19",
-    "djwt": "https://deno.land/x/djwt@v3.0.2/mod.ts",
-    "bcrypt": "https://deno.land/x/bcrypt@v0.4.1/mod.ts",
+    "oak_cors": "https://deno.land/x/cors@v1.2.2/mod.ts",
+    "postgres": "npm:postgres@^3",
+    "djwt": "jsr:@zaubrik/djwt@^3",
+    "bcrypt": "jsr:@felix/bcrypt@^1",
     "std/": "https://deno.land/std@0.224.0/"
   }
 }
