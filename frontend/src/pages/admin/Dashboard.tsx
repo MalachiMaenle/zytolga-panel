@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api, Application, Route } from "../lib/api";
+import { api, Application, Route } from "../../lib/api";
 import {
   Card, CardTitle, Row, PageHead, Btn,
   Metric, DiscordChip, Spinner
-} from "../components/ui";
+} from "../../components/ui";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();

@@ -17,6 +17,7 @@ import AdminApplications from "./pages/admin/Applications";
 import AdminUsers from "./pages/admin/Users";
 import { AdminRoutes } from "./pages/admin/Routes";
 import { AdminDns, AdminGameServers, AdminWebServers, AdminEmail } from "./pages/admin/ServicePages";
+import AdminInfrastructureSettings from "./pages/admin/InfrastructureSettings";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -57,6 +58,7 @@ function AppRoutes() {
         <Route path="/admin/game-servers" element={<RequireAdmin><AdminGameServers /></RequireAdmin>} />
         <Route path="/admin/web-servers" element={<RequireAdmin><AdminWebServers /></RequireAdmin>} />
         <Route path="/admin/email" element={<RequireAdmin><AdminEmail /></RequireAdmin>} />
+        <Route path="/admin/infrastructure" element={<RequireAdmin><AdminInfrastructureSettings /></RequireAdmin>} />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

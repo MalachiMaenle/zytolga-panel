@@ -9,6 +9,7 @@ interface NavItem {
   label: string;
   adminOnly?: boolean;
   authRequired?: boolean;
+  guestOnly?: boolean;
 }
 
 const NAV: { section: string; items: NavItem[] }[] = [
@@ -16,7 +17,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
     section: "Public",
     items: [
       { to: "/", icon: "ti-home", label: "Home" },
-      { to: "/apply", icon: "ti-clipboard-list", label: "Apply for access" },
+      { to: "/apply", icon: "ti-clipboard-list", label: "Apply for access", guestOnly: true },
       { to: "/infrastructure", icon: "ti-server", label: "Infrastructure" },
     ],
   },
@@ -36,6 +37,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { to: "/admin/users", icon: "ti-users", label: "Users", adminOnly: true },
       { to: "/admin/routes", icon: "ti-arrows-shuffle", label: "All routes", adminOnly: true },
       { to: "/admin/dns", icon: "ti-world", label: "DNS records", adminOnly: true },
+      { to: "/admin/infrastructure", icon: "ti-server-cog", label: "Infrastructure", adminOnly: true },
     ],
   },
   {
@@ -163,6 +165,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             const visible = group.items.filter(item => {
               if (item.adminOnly && !isAdmin) return false;
               if (item.authRequired && !user) return false;
+              if (item.guestOnly && user) return false;
               return true;
             });
             if (!visible.length) return null;

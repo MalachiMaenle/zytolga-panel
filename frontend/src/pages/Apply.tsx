@@ -5,7 +5,7 @@ import { Card, CardTitle, FormGroup, Input, Btn, Note, PageHead } from "../compo
 export default function Apply() {
   const [form, setForm] = useState({
     first_name: "", last_name: "", username: "", email: "",
-    email_type: "zytolga", intent: "", discord_tag: "", tos_agreed: false,
+    intent: "", discord_tag: "", tos_agreed: false,
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
@@ -16,8 +16,8 @@ export default function Apply() {
     if (!form.first_name || !form.last_name || !form.username || !form.intent) {
       setError("Please fill in all required fields."); return;
     }
-    if (form.email_type === "personal" && !form.email) {
-      setError("Please enter your personal email."); return;
+    if (!form.email) {
+      setError("Please enter your contact email."); return;
     }
     if (!form.tos_agreed) {
       setError("You must agree to the terms of service."); return;
@@ -26,7 +26,7 @@ export default function Apply() {
     try {
       await api.applications.submit({
         ...form,
-        email: form.email_type === "personal" ? form.email : undefined,
+        email_type: "personal", // contact email is always personal at apply time
       });
       setStatus("success");
     } catch (e) {
@@ -43,9 +43,9 @@ export default function Apply() {
           <i className="ti ti-circle-check" style={{ fontSize: 40, color: "var(--coral)", display: "block", marginBottom: 12 }} />
           <div style={{ fontSize: 15, fontWeight: 500, marginBottom: 8 }}>We got your application!</div>
           <div style={{ fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-            You'll receive an email at{" "}
-            <strong>{form.email_type === "zytolga" ? `${form.username}@zytolga.net` : form.email}</strong>{" "}
-            once it's reviewed. If you linked Discord, I may reach out there too.
+            You'll receive an email at <strong>{form.email}</strong> once your application is reviewed.
+            If approved, a <strong>{form.username}@zytolga.net</strong> mailbox will also be created for you automatically.
+            If you linked Discord, I may reach out there too.
           </div>
         </div>
       </Card>
@@ -75,35 +75,18 @@ export default function Apply() {
       </Card>
 
       <Card>
-        <CardTitle icon="ti-mail">Email preference</CardTitle>
-        {(["zytolga", "personal"] as const).map(type => (
-          <div key={type} onClick={() => set("email_type", type)} style={{
-            display: "flex", alignItems: "center", gap: 8, padding: "7px 10px",
-            borderRadius: "var(--radius-md)", marginBottom: 6, cursor: "pointer",
-            border: `0.5px solid ${form.email_type === type ? "var(--coral)" : "var(--border)"}`,
-            background: form.email_type === type ? "var(--coral-lt)" : "transparent",
-            color: form.email_type === type ? "var(--coral-dk)" : "var(--text-secondary)",
-          }}>
-            <input type="radio" readOnly checked={form.email_type === type} style={{ accentColor: "var(--coral)" }} />
-            <div>
-              <div style={{ fontWeight: 500 }}>
-                {type === "zytolga" ? "Use my zytolga.net email" : "Use a personal email"}
-              </div>
-              <div style={{ fontSize: 10, opacity: 0.8 }}>
-                {type === "zytolga"
-                  ? `${form.username || "username"}@zytolga.net — created automatically`
-                  : "For notifications and account recovery"}
-              </div>
-            </div>
-          </div>
-        ))}
-        {form.email_type === "personal" && (
-          <div style={{ marginTop: 8 }}>
-            <FormGroup label="Personal email address">
-              <Input placeholder="red@gmail.com" value={form.email} onChange={e => set("email", e.target.value)} />
-            </FormGroup>
-          </div>
-        )}
+        <CardTitle icon="ti-mail">Contact email</CardTitle>
+        <FormGroup
+          label="Your email address"
+          note="We'll send your application status here. If approved, a username@zytolga.net mailbox is also created automatically."
+        >
+          <Input
+            placeholder="red@gmail.com"
+            value={form.email}
+            onChange={e => set("email", e.target.value)}
+            type="email"
+          />
+        </FormGroup>
       </Card>
 
       <Card>

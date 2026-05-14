@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { api, Application } from "../lib/api";
+import { api, Application } from "../../lib/api";
 import {
   Card, PageHead, Row, Btn, EmailChip, DiscordChip, Spinner
-} from "../components/ui";
+} from "../../components/ui";
 
 const TABS = ["pending", "approved", "rejected"] as const;
 

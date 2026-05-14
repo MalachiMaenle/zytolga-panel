@@ -147,5 +147,6 @@ export const api = {
 
   infrastructure: {
     get: () => request<unknown>("/infrastructure"),
+    save: (data: unknown) => request("/infrastructure", { method: "PUT", body: JSON.stringify(data) }),
   },
 };

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { api, User } from "../lib/api";
+import { api, User } from "../../lib/api";
 import {
   Card, PageHead, Row, Btn, Avatar,
   EmailChip, DiscordChip, Tag, Spinner
-} from "../components/ui";
+} from "../../components/ui";
 
 export default function AdminUsers() {
   const [users, setUsers] = useState<User[]>([]);
