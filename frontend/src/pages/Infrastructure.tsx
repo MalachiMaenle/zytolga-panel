@@ -65,9 +65,9 @@ export default function Infrastructure() {
           Caddy routes web (HTTP/S) and game (TCP/UDP) traffic based on domain and port, then forwards to the actual servers running at home.
         </p>
       </Card>
-
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 10, marginBottom: 10 }}>
       {data.security?.length > 0 && (
-        <Card>
+        <Card style={{display:"flex", flexDirection:"column", flex:1, width:'50%'}}>
           <CardTitle icon="ti-shield-lock">Security</CardTitle>
           {data.security.map((item: any) => (
             <div key={item.title} style={{ display: "flex", alignItems: "flex-start", gap: 9, padding: "7px 0", borderBottom: "0.5px solid var(--border-secondary)", fontSize: 11 }}>
@@ -91,7 +91,7 @@ export default function Infrastructure() {
         </Card>
       )}
 
-      <Card>
+      <Card style={{display:"flex", flexDirection:"column", flex:1, width:'50%'}}>
         <CardTitle icon="ti-topology-star">Software stack</CardTitle>
         {(data.stack ?? [
           { layer: "Hypervisor", software: "Proxmox VE" },
@@ -108,6 +108,7 @@ export default function Infrastructure() {
           </Row>
         ))}
       </Card>
+      </div>
     </div>
   );
 }

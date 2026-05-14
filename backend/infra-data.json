@@ -3,9 +3,9 @@
     {
       "id": "node1",
       "label": "PVE",
-      "location": "Kansas City, MO, USA",
-      "lat": 38.9895501,
-      "lng": -94.5708052,
+      "location": "pve-us-1",
+      "lat": 38.8,
+      "lng": -93,
       "status": "online",
       "specs": {
         "cpu": "Intel Core i7-11700K @ 3.60GHz",
@@ -18,6 +18,23 @@
         "HestiaCP",
         "AMP",
         "Stalwart Mail"
+      ]
+    },
+    {
+      "id": "node2",
+      "label": "GCP",
+      "location": "us-central1",
+      "lat": 41.3,
+      "lng": -96,
+      "status": "online",
+      "specs": {
+        "cpu": "2 Core",
+        "ram": "1GB",
+        "storage": "30GB",
+        "connection": "Google Cloud"
+      },
+      "services": [
+        "Caddy Reverse Proxy"
       ]
     }
   ],
@@ -55,7 +72,7 @@
     },
     {
       "layer": "Reverse proxy",
-      "software": "Nginx on GCP"
+      "software": "Caddy on GCP"
     },
     {
       "layer": "DNS",
@@ -69,7 +86,7 @@
   "traffic_flow": [
     "Your request",
     "Google Cloud DNS",
-    "GCP nginx proxy",
+    "GCP caddy proxy",
     "Home server (AMP / Hestia)"
   ]
 }

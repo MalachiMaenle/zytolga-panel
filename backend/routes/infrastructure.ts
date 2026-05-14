@@ -18,14 +18,14 @@ const DEFAULT_DATA = {
     { layer: "Game server management", software: "AMP by CubeCoders" },
     { layer: "Web hosting panel", software: "HestiaCP" },
     { layer: "Mail server", software: "Stalwart" },
-    { layer: "Reverse proxy", software: "Nginx on GCP" },
+    { layer: "Reverse proxy", software: "Caddy on GCP" },
     { layer: "DNS", software: "Google Cloud DNS" },
     { layer: "Panel", software: "Deno + React" },
   ],
   traffic_flow: [
     "Your request",
     "Google Cloud DNS",
-    "GCP nginx proxy",
+    "GCP caddy proxy",
     "Home server (AMP / Hestia)",
   ],
 };
