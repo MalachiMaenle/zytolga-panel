@@ -1,7 +1,6 @@
 import postgres from "postgres";
 
-const connectionString = Deno.env.get("DATABASE_URL") ??
-    "postgres://postgres:admin1@localhost:5432/zytolga_panel";
+const connectionString = Deno.env.get("DATABASE_URL") ?? "";
 
 export const db = postgres(connectionString, {
     max: 5,              // max 5 connections in the pool
