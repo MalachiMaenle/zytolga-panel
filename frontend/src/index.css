@@ -149,6 +149,55 @@ input, select, textarea { font-family: var(--font); }
     color: var(--coral-dk);
 }
 
+.button-primary {
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--coral);
+    color: var(--coral);
+}
+.button-primary:hover {
+    background: var(--coral-lt);
+}
+
+.button-secondary {
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    background: var(--coral);
+    border: 1px solid var(--coral);
+    color: var(--bg);
+}
+.button-secondary:hover {
+    background: var(--coral-dk);
+    border: 1px solid var(--coral-mid);
+}
+
+.button-ghost {
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--amethyst);
+    color: var(--amethyst);
+}
+.button-ghost:hover {
+    background: var(--amethyst-lt);
+}
+
+.button-danger {
+    padding: 3px 5px;
+    border-radius: 7px;
+    font-size: 10px;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-text);
+    color: var(--danger-text);
+}
+.button-danger:hover {
+    background: var(--danger-bg2);
+}
+
 .button:nth-child(even):hover { color: var(--coral); background: var(--amethyst-lt); }
 .button:nth-child(odd):hover { color: var(--amethyst); background: var(--coral-lt); }
 .danger-button:hover { color: var(--text); background: var(--danger-bg2); }

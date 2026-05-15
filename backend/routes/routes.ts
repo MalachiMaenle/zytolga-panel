@@ -2,7 +2,7 @@ import { Router } from "oak";
 import { db } from "../db.ts";
 import { requireAdmin } from "../middleware/auth.ts";
 import { gcpDnsService } from "../services/gcpDns.ts";
-import { nginxService } from "../services/nginx.ts";
+import { caddyService } from "../services/caddy.ts";
 
 export const routesRouter = new Router();
 
@@ -67,9 +67,9 @@ routesRouter.post("/", async (ctx) => {
     dnsInstruction = { type: "A", name: domain, value: proxyIp, ttl: 300 };
   }
 
-  // Generate nginx config snippet
-  const nginxBlock = nginxService.generateBlock({ domain, target_host, target_port, protocol });
-  await db`UPDATE routes SET nginx_block = ${nginxBlock} WHERE id = ${route.id}`;
+  // Generate and store Caddy config snippet (shown to user, applied on DNS confirm)
+  const caddyBlock = caddyService.generateBlock({ domain, target_host, target_port, protocol });
+  await db`UPDATE routes SET nginx_block = ${caddyBlock} WHERE id = ${route.id}`;
 
   await db`
     INSERT INTO audit_log (user_id, action, entity, entity_id, detail)
@@ -78,7 +78,7 @@ routesRouter.post("/", async (ctx) => {
 
   ctx.response.status = 201;
   ctx.response.body = {
-    route: { ...route, nginx_block: nginxBlock },
+    route: { ...route, nginx_block: caddyBlock },
     managed_dns: managedDomain,
     dns_instruction: dnsInstruction,
   };
@@ -98,7 +98,7 @@ routesRouter.delete("/:id", async (ctx) => {
   if (route.dns_record_id) {
     await gcpDnsService.deleteRecord(route.domain).catch(console.error);
   }
-  await nginxService.removeBlock(route.domain).catch(console.error);
+  await caddyService.removeBlock(route.domain, route.target_port, route.protocol).catch(console.error);
   await db`DELETE FROM routes WHERE id = ${id}`;
   ctx.response.body = { ok: true };
 });
@@ -114,7 +114,13 @@ routesRouter.post("/:id/check-dns", async (ctx) => {
 
   if (propagated) {
     await db`UPDATE routes SET status = 'active' WHERE id = ${id}`;
-    await nginxService.applyBlock(route.domain, route.nginx_block).catch(console.error);
+    // Apply the route to Caddy now that DNS is live
+    await caddyService.applyBlock(route.domain, {
+      domain: route.domain,
+      target_host: route.target_host,
+      target_port: route.target_port,
+      protocol: route.protocol,
+    }).catch(console.error);
     await db`UPDATE dns_records SET status = 'active' WHERE route_id = ${id}`;
   }
 

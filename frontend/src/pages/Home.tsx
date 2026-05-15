@@ -25,8 +25,8 @@ export default function Home() {
           Apply for access and get your own email, game servers, and web space — all under one roof.
         </p>
         <div style={{ display: "flex", gap: 8 }}>
-          <Btn variant="primary" onClick={() => navigate("/apply")}>Apply for access</Btn>
-          <Btn variant="ghost" onClick={() => navigate("/infrastructure")}>See how it works</Btn>
+          <button className={"button-secondary"} onClick={() => navigate("/apply")}>Apply for access</button>
+          <button className={"button-primary"} onClick={() => navigate("/infrastructure")}>See how it works</button>
         </div>
       </div>
 

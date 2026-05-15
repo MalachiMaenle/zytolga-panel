@@ -36,6 +36,23 @@
       "services": [
         "Caddy Reverse Proxy"
       ]
+    },
+    {
+      "id": "node3",
+      "label": "THK",
+      "location": "",
+      "lat": 21.57156413120613,
+      "lng": 39.776295597233094,
+      "status": "pending",
+      "specs": {
+        "cpu": "AMD Ryzen 5 5500 @ 3.6 GHz",
+        "ram": "16 GB DDR4",
+        "storage": "240GB SSD + 1TB HDD",
+        "connection": "300 Mbps"
+      },
+      "services": [
+        "Proxmox VE"
+      ]
     }
   ],
   "security": [

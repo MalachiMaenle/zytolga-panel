@@ -69,9 +69,16 @@ usersRouter.patch("/:id/suspend", requireAdmin, async (ctx) => {
 
 // PATCH /api/users/:id/unsuspend (admin)
 usersRouter.patch("/:id/unsuspend", requireAdmin, async (ctx) => {
-  const { id } = ctx.params;
-  await db`UPDATE users SET status = 'active' WHERE id = ${id}`;
-  ctx.response.body = { ok: true };
+    const { id } = ctx.params;
+    await db`UPDATE users SET status = 'active' WHERE id = ${id}`;
+    ctx.response.body = { ok: true };
+});
+
+// PATCH /api/users/:id/unsuspend (admin)
+usersRouter.patch("/:id/delete", requireAdmin, async (ctx) => {
+    const { id } = ctx.params;
+    await db`DELETE from users WHERE id = ${id}`;
+    ctx.response.body = { ok: true };
 });
 
 // POST /api/users/me/link-discord — link Discord to own account
